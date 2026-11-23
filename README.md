@@ -110,7 +110,7 @@ Email VARCHAR(100) NOT NULL UNIQUE,
 Password_hash VARCHAR(255) NOT NULL
 );
 ```
-### Exit MARIADB Promt and run this within the db instance to verify mariadb is listening on all ports bind-address=0.0.0.0
+### Exit MARIADB Prompt and run this within the db instance to verify mariadb is listening on all ports bind-address=0.0.0.0
 ```bash
 grep -rn "bind-address" /etc/my.cnf*
 ```
