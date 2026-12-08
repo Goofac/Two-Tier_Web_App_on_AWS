@@ -1,10 +1,11 @@
-from flask import Flask, request, render_template_string
 import pymysql
+from flask import Flask, render_template_string, request
 from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 
 import os
+
 DB_CONFIG = {
     "host": os.environ["DB_HOST"],
     "user": os.environ["DB_USER"],
@@ -60,7 +61,7 @@ def index():
             cursor.execute("SELECT id, Name, Email FROM users ORDER BY id DESC")
             users = cursor.fetchall()
         conn.close()
-    except Exception as e:
+    except pymysql.MySQLError as e:
         error = f"Database error: {e}"
 
     return render_template_string(HTML_PAGE, message=message, error=error, users=users)

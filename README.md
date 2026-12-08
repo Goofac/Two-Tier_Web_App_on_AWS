@@ -82,7 +82,7 @@ export DB_ROOT_PASSWORD=<DB_ROOT_PASSWORD>
 ```bash
 echo "CREATE DATABASE IF NOT EXISTS ${DB_NAME};" > /tmp/db.setup
 echo "CREATE USER IF NOT EXISTS '${DB_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';" >> /tmp/db.setup
-echo "GRANT ALL PRIVILEGES ON ${DB_NAME}.* TO '${DB_USER}'@'%';" >> /tmp/db.setup
+echo "GRANT SELECT, INSERT ON ${DB_NAME}.users TO '${DB_USER}'@'%';" >> /tmp/db.setup
 echo "FLUSH PRIVILEGES;" >> /tmp/db.setup
 ```
 ```sql
@@ -228,9 +228,9 @@ DB_CONFIG = {
 python3 /opt/testapp/app.py
 ```
 
-- Open your browser and go to http://<YOUR-EC2-PUBLIC-IP>:5000
+- Open your browser and go to `http://<YOUR-EC2-PUBLIC-IP>:5000`
 - Submit a test user in the form, you will immediately see the saved user appear under Stored Users in DB.
-- Verify the hashed password in MariaDB using SELECT * FROM testdb.users;
+- Verify the hashed password in MariaDB using SELECT * FROM testd_b.users;
 
 ## Challenges and Lessons
 
