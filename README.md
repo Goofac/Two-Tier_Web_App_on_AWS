@@ -230,7 +230,7 @@ python3 /opt/testapp/app.py
 
 - Open your browser and go to `http://<YOUR-EC2-PUBLIC-IP>:5000`
 - Submit a test user in the form, you will immediately see the saved user appear under Stored Users in DB.
-- Verify the hashed password in MariaDB using SELECT * FROM testd_b.users;
+- Verify the hashed password in MariaDB using SELECT * FROM test_db.users;
 
 ## Challenges and Lessons
 
